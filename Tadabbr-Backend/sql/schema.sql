@@ -29,6 +29,18 @@ CREATE TABLE IF NOT EXISTS reports (
     FOREIGN KEY (poem_id) REFERENCES poems(id)
 );
 
+<<<<<<< HEAD
+=======
+CREATE TABLE IF NOT EXISTS quotes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    text TEXT NOT NULL,
+    author TEXT NOT NULL,
+    source TEXT,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+>>>>>>> 9017508 (Add files via upload)
 CREATE TABLE IF NOT EXISTS poems (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     poet TEXT,
@@ -42,4 +54,16 @@ CREATE TABLE IF NOT EXISTS poems (
     UNIQUE(context_after, poetry, context_before,verse_key,verse)
 );
 -- Add index to speed up lookups by verse_key
+<<<<<<< HEAD
 CREATE INDEX IF NOT EXISTS idx_poems_verse_key ON poems(verse_key);
+=======
+CREATE INDEX IF NOT EXISTS idx_poems_verse_key ON poems(verse_key);
+
+CREATE TABLE IF NOT EXISTS verses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    surah INTEGER NOT NULL,
+    verse INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    UNIQUE(surah, verse)
+);
+>>>>>>> 9017508 (Add files via upload)

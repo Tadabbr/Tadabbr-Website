@@ -31,3 +31,30 @@ SELECT DISTINCT poet FROM poems;
 
 -- name: GetDistinctSources :many
 SELECT DISTINCT tafsir FROM poems;
+<<<<<<< HEAD
+=======
+
+-- name: CreateQuote :exec
+INSERT INTO quotes (
+    text, author, source
+) VALUES(
+    ?, ?, ?
+);
+
+-- name: GetQuoteById :one
+SELECT * FROM quotes WHERE id = ? LIMIT 1;
+
+-- name: ListQuotes :many
+SELECT * FROM quotes ORDER BY created_at DESC;
+
+-- name: UpdateQuote :exec
+UPDATE quotes SET 
+    text = ?, 
+    author = ?, 
+    source = ?, 
+    updated_at = CURRENT_TIMESTAMP 
+WHERE id = ?;
+
+-- name: DeleteQuote :exec
+DELETE FROM quotes WHERE id = ?;
+>>>>>>> 9017508 (Add files via upload)

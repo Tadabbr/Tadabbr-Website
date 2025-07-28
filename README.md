@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Tadabbr
 
 **Tadabbr** is a web application that allows users to explore and search Arabic poetry cited in classical Quranic tafsir (exegesis). It provides a clean and intuitive interface to discover how early scholars used poetry to explain and contextualize Quranic verses.
@@ -166,6 +166,6 @@ Fetches all submitted reports along with associated poem data.
 - Joins each report with its related poem using `poem_id`.
 - Skips any reports whose poem is not found, logging the error internally.
 - Returns a full array of report objects with contextual information.
-=======
-# Tadabbr Website
->>>>>>> 9a46c31 (Reset repository — deleted all files)
+
+
+

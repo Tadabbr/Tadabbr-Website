@@ -29,6 +29,37 @@ func (q *Queries) CreateReport(ctx context.Context, arg CreateReportParams) erro
 	return err
 }
 
+<<<<<<< HEAD
+=======
+const createQuote = `-- name: CreateQuote :exec
+INSERT INTO quotes (
+    text, author, source
+) VALUES(
+    ?, ?, ?
+)
+`
+
+type CreateQuoteParams struct {
+	Text   string
+	Author string
+	Source sql.NullString
+}
+
+func (q *Queries) CreateQuote(ctx context.Context, arg CreateQuoteParams) error {
+	_, err := q.db.ExecContext(ctx, createQuote, arg.Text, arg.Author, arg.Source)
+	return err
+}
+
+const deleteQuote = `-- name: DeleteQuote :exec
+DELETE FROM quotes WHERE id = ?
+`
+
+func (q *Queries) DeleteQuote(ctx context.Context, id int64) error {
+	_, err := q.db.ExecContext(ctx, deleteQuote, id)
+	return err
+}
+
+>>>>>>> 9017508 (Add files via upload)
 const getDistinctPoems = `-- name: GetDistinctPoems :many
 SELECT DISTINCT poetry FROM poems
 `
@@ -237,6 +268,61 @@ func (q *Queries) GetPoemsRowByVerseKey(ctx context.Context, verseKey string) ([
 	return items, nil
 }
 
+<<<<<<< HEAD
+=======
+const getQuoteById = `-- name: GetQuoteById :one
+SELECT id, text, author, source, created_at, updated_at FROM quotes WHERE id = ? LIMIT 1
+`
+
+func (q *Queries) GetQuoteById(ctx context.Context, id int64) (Quote, error) {
+	row := q.db.QueryRowContext(ctx, getQuoteById, id)
+	var i Quote
+	err := row.Scan(
+		&i.ID,
+		&i.Text,
+		&i.Author,
+		&i.Source,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const listQuotes = `-- name: ListQuotes :many
+SELECT id, text, author, source, created_at, updated_at FROM quotes ORDER BY created_at DESC
+`
+
+func (q *Queries) ListQuotes(ctx context.Context) ([]Quote, error) {
+	rows, err := q.db.QueryContext(ctx, listQuotes)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []Quote
+	for rows.Next() {
+		var i Quote
+		if err := rows.Scan(
+			&i.ID,
+			&i.Text,
+			&i.Author,
+			&i.Source,
+			&i.CreatedAt,
+			&i.UpdatedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+>>>>>>> 9017508 (Add files via upload)
 const listReports = `-- name: ListReports :many
 SELECT id, poem_id, edit, checked, edit_by_id, created_at FROM reports WHERE checked=0
 `
@@ -260,6 +346,7 @@ func (q *Queries) ListReports(ctx context.Context) ([]Report, error) {
 		); err != nil {
 			return nil, err
 		}
+<<<<<<< HEAD
 		items = append(items, i)
 	}
 	if err := rows.Close(); err != nil {
@@ -270,3 +357,41 @@ func (q *Queries) ListReports(ctx context.Context) ([]Report, error) {
 	}
 	return items, nil
 }
+=======
+		if err := rows.Close(); err != nil {
+			return nil, err
+		}
+		if err := rows.Err(); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	return items, nil
+}
+
+const updateQuote = `-- name: UpdateQuote :exec
+UPDATE quotes SET 
+    text = ?, 
+    author = ?, 
+    source = ?, 
+    updated_at = CURRENT_TIMESTAMP 
+WHERE id = ?
+`
+
+type UpdateQuoteParams struct {
+	Text   string
+	Author string
+	Source sql.NullString
+	ID     int64
+}
+
+func (q *Queries) UpdateQuote(ctx context.Context, arg UpdateQuoteParams) error {
+	_, err := q.db.ExecContext(ctx, updateQuote,
+		arg.Text,
+		arg.Author,
+		arg.Source,
+		arg.ID,
+	)
+	return err
+}
+>>>>>>> 9017508 (Add files via upload)

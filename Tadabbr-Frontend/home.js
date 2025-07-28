@@ -137,10 +137,14 @@
         }
 
         let wordsData = null;
+<<<<<<< HEAD
         let uniqueWords = [];
         let wordLocations = {};
         let imlaeiData = null;
         let imlaeiLoaded = false;
+=======
+        // Old variables removed - now using API-based search
+>>>>>>> 9017508 (Add files via upload)
 
         
         fetch('Quran/words.json')
@@ -153,6 +157,7 @@
             .then(data => {
                 console.log('Words data loaded:', data.length, 'items');
                 wordsData = data;
+<<<<<<< HEAD
                 
                 const wordSet = new Set();
                 for (const wordObj of data) {
@@ -164,6 +169,8 @@
                 }
                 uniqueWords = Array.from(wordSet);
                 console.log('Unique words loaded:', uniqueWords.length);
+=======
+>>>>>>> 9017508 (Add files via upload)
             })
             .catch(error => {
                 console.error('Error loading words.json:', error);
@@ -171,6 +178,7 @@
             });
 
        
+<<<<<<< HEAD
         function loadImlaei(cb) {
             if (imlaeiLoaded) { cb(); return; }
             fetch('Quran/Imlaei.json')
@@ -285,6 +293,18 @@
                 resultContainer.innerHTML += versesHtml;
             });
         }
+=======
+        // Old loadImlaei function removed - now using API-based search
+
+        
+        // Old levenshtein function removed - now using API-based search
+
+       
+        // Old onWordInput and onSuggestionClick functions removed - now using API-based search
+
+        
+        // Old searchByWords function removed - now using API-based search
+>>>>>>> 9017508 (Add files via upload)
 
         
         function showVerseResult(surah, verse, text) {
@@ -344,4 +364,178 @@
             notif.textContent = message;
             notif.classList.add('show');
             setTimeout(() => notif.classList.remove('show'), 2500);
+<<<<<<< HEAD
         }
+=======
+        }
+
+// API Base URL for quotes
+const API_BASE_URL = 'http://localhost:8080';
+let allQuotes = [];
+let currentQuoteIndex = 0;
+
+// --- QUOTES FUNCTIONALITY ---
+async function loadAllQuotes() {
+    try {
+        const response = await fetch(`${API_BASE_URL}/quotes`);
+        if (!response.ok) throw new Error('Failed to fetch quotes');
+        const data = await response.json();
+        allQuotes = data.quotes || [];
+        if (allQuotes.length > 0) {
+            loadRandomQuote();
+        } else {
+            showNoQuotes();
+        }
+    } catch (error) {
+        console.error('Error loading quotes:', error);
+        showNoQuotes();
+    }
+}
+
+function loadRandomQuote() {
+    if (allQuotes.length === 0) {
+        showNoQuotes();
+        return;
+    }
+    
+    // Get a random quote
+    const randomIndex = Math.floor(Math.random() * allQuotes.length);
+    const quote = allQuotes[randomIndex];
+    displayQuote(quote);
+}
+
+function displayQuote(quote) {
+    const quotesBox = document.getElementById('quotesBox');
+    if (!quotesBox) return;
+    
+    const source = quote.source && quote.source.Valid ? quote.source.String : '';
+    const sourceHtml = source ? `<div class="quote-source">المصدر: ${source}</div>` : '';
+    
+    quotesBox.innerHTML = `
+        <div class="quote-content">
+            <div class="quote-text">"${quote.text}"</div>
+            <div class="quote-author">- ${quote.author}</div>
+            ${sourceHtml}
+        </div>
+    `;
+}
+
+function showNoQuotes() {
+    const quotesBox = document.getElementById('quotesBox');
+    if (!quotesBox) return;
+    
+    quotesBox.innerHTML = `
+        <div class="no-quotes">
+            <p>لا توجد اقتباسات متاحة حالياً</p>
+        </div>
+    `;
+}
+
+// Load quotes when page loads
+window.addEventListener('DOMContentLoaded', () => {
+    loadAllQuotes();
+});
+
+// Make loadRandomQuote available globally for the reload button
+window.loadRandomQuote = loadRandomQuote;
+
+// --- SUGGESTION API LOGIC ---
+const suggestionResultsDiv = document.createElement('div');
+suggestionResultsDiv.id = 'suggestionResults';
+suggestionResultsDiv.style.cssText = `
+    max-width: 600px;
+    margin: 1rem auto;
+    background: var(--background-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: none;
+`;
+
+// Insert suggestion results div after quotes section
+window.addEventListener('DOMContentLoaded', () => {
+    const quotesSection = document.querySelector('.quotes-section');
+    if (quotesSection) {
+        quotesSection.parentNode.insertBefore(suggestionResultsDiv, quotesSection);
+    }
+});
+
+async function fetchSuggestions(query, type) {
+    try {
+        const response = await fetch('http://localhost:8080/sugg', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query, type })
+        });
+        
+        if (!response.ok) throw new Error('Failed to fetch suggestions');
+        const data = await response.json();
+        return data.suggestions || [];
+    } catch (error) {
+        console.error('Error fetching suggestions:', error);
+        return [];
+    }
+}
+
+function displaySuggestions(suggestions) {
+    if (!suggestions || suggestions.length === 0) {
+        suggestionResultsDiv.innerHTML = '<p>لا توجد نتائج</p>';
+        suggestionResultsDiv.style.display = 'block';
+        return;
+    }
+    
+    // Sort by match value (lower is better)
+    suggestions.sort((a, b) => a.match - b.match);
+    
+    let html = '<h3>النتائج:</h3><div class="suggestion-list">';
+    suggestions.forEach(suggestion => {
+        html += `
+            <div class="suggestion-item" onclick="goToAya('${suggestion.surahkey}')">
+                <div class="suggestion-text">${suggestion.text}</div>
+                <div class="suggestion-info">
+                    <span class="suggestion-poet">${suggestion.poet || 'شاعر غير معروف'}</span>
+                    <span class="suggestion-match">مطابقة: ${suggestion.match}</span>
+                </div>
+            </div>
+        `;
+    });
+    html += '</div>';
+    
+    suggestionResultsDiv.innerHTML = html;
+    suggestionResultsDiv.style.display = 'block';
+}
+
+window.goToAya = function(surahkey) {
+    const [surah, verse] = surahkey.split(':');
+    window.location.href = `aya.html?surah=${surah}&verse=${verse}`;
+};
+
+function searchByPoet() {
+    const query = document.getElementById('wordSearch').value.trim();
+    if (!query) {
+        showNotification('الرجاء إدخال نص للبحث');
+        return;
+    }
+    
+    fetchSuggestions(query, 'poet').then(suggestions => {
+        displaySuggestions(suggestions);
+    });
+}
+
+function searchByAyat() {
+    const query = document.getElementById('wordSearch').value.trim();
+    if (!query) {
+        showNotification('الرجاء إدخال نص للبحث');
+        return;
+    }
+    
+    fetchSuggestions(query, 'ayat').then(suggestions => {
+        displaySuggestions(suggestions);
+    });
+}
+
+// Update the existing functions to use the new API
+window.searchInPoetry = searchByPoet;
+window.searchByWords = searchByAyat;
+>>>>>>> 9017508 (Add files via upload)

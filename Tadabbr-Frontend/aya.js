@@ -32,10 +32,14 @@
        let imlaeiData = null;
 
        document.addEventListener('DOMContentLoaded', () => {
+<<<<<<< HEAD
            loadImlaei(() => {
                populateSurahDropdown();
                displayVerseFromUrl();
            });
+=======
+           displayVerseFromUrl();
+>>>>>>> 9017508 (Add files via upload)
 
            const savedTheme = localStorage.getItem('theme');
            const themeIcon = document.querySelector('.theme-toggle i');
@@ -46,6 +50,7 @@
            }
        });
 
+<<<<<<< HEAD
        function loadImlaei(cb) {
            if (imlaeiData) { cb(); return; }
            fetch('Quran/Imlaei.json')
@@ -120,11 +125,87 @@
            }
 
            
+=======
+       // --- VERSE LOADING FROM BACKEND ---
+       async function fetchVerseText(surahNum, verseNum) {
+           try {
+               const response = await fetch(`http://localhost:8080/verse?surah=${surahNum}&verse=${verseNum}`);
+               if (!response.ok) throw new Error('خطأ في الاتصال بالخادم');
+               const data = await response.json();
+               if (!data.text) return null;
+               return data.text;
+           } catch (err) {
+               return null;
+           }
+       }
+
+       // --- BACKEND POETIC EVIDENCES LOADING ---
+       async function loadPoeticEvidencesFromBackend(surahNum, verseNum) {
+           const verseKey = `${surahNum}:${verseNum}`;
+           const poeticEvidencesContentDiv = document.getElementById('poeticEvidencesContent');
+           poeticEvidencesContentDiv.innerHTML = '<p>جاري تحميل الشواهد الشعرية...</p>';
+           try {
+               const response = await fetch('http://localhost:8080/search', {
+                   method: 'POST',
+                   headers: { 'Content-Type': 'application/json' },
+                   body: JSON.stringify({ key: verseKey })
+               });
+               if (!response.ok) throw new Error('خطأ في الاتصال بالخادم');
+               const data = await response.json();
+               if (!data.responses || data.responses.length === 0) {
+                   poeticEvidencesContentDiv.innerHTML = '<p>لا تتوفر شواهد شعرية لهذه الآية حاليًا.</p>';
+                   return;
+               }
+               let htmlContent = '<div class="poetic-evidence-list">';
+               data.responses.forEach(evidence => {
+                   htmlContent += `
+                       <div class="poetic-evidence-item">
+                           <div class="poet-name">${evidence.poet || 'شاعر غير معروف'}</div>
+                           ${evidence.context_before ? `<div class="context-before">${evidence.context_before}</div>` : ''}
+                           <div class="poetry-text">${evidence.poetry}</div>
+                           ${evidence.context_after ? `<div class="context-after">${evidence.context_after}</div>` : ''}
+                           <div class="tafsir-source">${evidence.tafsir}</div>
+                       </div>
+                   `;
+               });
+               htmlContent += '</div>';
+               poeticEvidencesContentDiv.innerHTML = htmlContent;
+           } catch (error) {
+               poeticEvidencesContentDiv.innerHTML = '<p>حدث خطأ أثناء تحميل الشواهد الشعرية.</p>';
+           }
+       }
+
+       // --- DISPLAY LOGIC ---
+       async function displayVerseFromUrl() {
+           const params = getUrlParams();
+           const surahNum = parseInt(params.surah);
+           const verseNum = parseInt(params.verse);
+           if (isNaN(surahNum) || isNaN(verseNum) || surahNum < 1 || surahNum > surahs.length || verseNum < 1 || verseNum > surahVerses[surahs[surahNum - 1]]) {
+               document.getElementById('verseDisplay').innerHTML = '<div class="verse-item verse-info">الرجاء تحديد سورة ورقم آية صحيحين في الرابط.</div>';
+               document.getElementById('poeticEvidencesContent').innerHTML = '<p>لا تتوفر شواهد شعرية.</p>';
+               return;
+           }
+           await displayVerse(surahNum, verseNum);
+           selectDropdowns(surahNum, verseNum);
+       }
+
+       async function displayVerse(surahNum, verseNum) {
+           const verseText = await fetchVerseText(surahNum, verseNum);
+           const verseDisplayDiv = document.getElementById('verseDisplay');
+           verseDisplayDiv.innerHTML = '';
+           if (!verseText) {
+               verseDisplayDiv.innerHTML = '<div class="verse-item verse-info">لم يتم العثور على الآية المطلوبة.</div>';
+               document.getElementById('poeticEvidencesContent').innerHTML = '<p>لا تتوفر شواهد شعرية.</p>';
+               return;
+           }
+           // Display the verse from backend
+>>>>>>> 9017508 (Add files via upload)
            const surahNameDiv = document.createElement('div');
            surahNameDiv.className = 'verse-info';
            surahNameDiv.style.marginBottom = '10px';
            surahNameDiv.textContent = `سورة ${surahs[surahNum - 1]}`;
            verseDisplayDiv.appendChild(surahNameDiv);
+<<<<<<< HEAD
 
            let versesHtmlContent = '';
 
@@ -162,6 +243,16 @@
            };
 
            loadPoeticEvidences(surahNum, verseNum);
+=======
+           let versesHtmlContent = '';
+           versesHtmlContent += `<span class="verse-block-span" data-surah="${surahNum}" data-verse="${verseNum}" style="cursor: default;">`;
+           versesHtmlContent += `<span class="verse-text highlighted">${verseText}</span>`;
+           versesHtmlContent += `<span class="verse-number">(${verseNum})</span>`;
+           versesHtmlContent += `</span>`;
+           verseDisplayDiv.innerHTML += versesHtmlContent;
+           // Load poetic evidences from backend
+           loadPoeticEvidencesFromBackend(surahNum, verseNum);
+>>>>>>> 9017508 (Add files via upload)
        }
 
         function populateSurahDropdown() {

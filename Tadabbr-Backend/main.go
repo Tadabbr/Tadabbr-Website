@@ -36,5 +36,18 @@ func main() {
 	router.POST("/report/add", controllers.AddReport)
 	router.GET("/report/all", controllers.FetchReports)
 
+<<<<<<< HEAD
+=======
+	// Quote routes
+	router.GET("/quotes", controllers.ListQuotes)
+	router.POST("/quotes", controllers.CreateQuote)
+	router.GET("/quotes/:id", controllers.GetQuote)
+	router.PUT("/quotes/:id", controllers.UpdateQuote)
+	router.DELETE("/quotes/:id", controllers.DeleteQuote)
+
+	// Verse endpoint
+	router.GET("/verse", controllers.GetVerse)
+
+>>>>>>> 9017508 (Add files via upload)
 	router.Run()
 }
