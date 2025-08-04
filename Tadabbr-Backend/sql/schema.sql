@@ -29,6 +29,11 @@ CREATE TABLE IF NOT EXISTS reports (
     FOREIGN KEY (poem_id) REFERENCES poems(id)
 );
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f
 CREATE TABLE IF NOT EXISTS quotes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     text TEXT NOT NULL,
@@ -38,6 +43,10 @@ CREATE TABLE IF NOT EXISTS quotes (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+<<<<<<< HEAD
+=======
+>>>>>>> 9017508 (Add files via upload)
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f
 CREATE TABLE IF NOT EXISTS poems (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     poet TEXT,
@@ -51,6 +60,12 @@ CREATE TABLE IF NOT EXISTS poems (
     UNIQUE(context_after, poetry, context_before,verse_key,verse)
 );
 -- Add index to speed up lookups by verse_key
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+CREATE INDEX IF NOT EXISTS idx_poems_verse_key ON poems(verse_key);
+=======
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f
 CREATE INDEX IF NOT EXISTS idx_poems_verse_key ON poems(verse_key);
 
 CREATE TABLE IF NOT EXISTS verses (
@@ -59,4 +74,9 @@ CREATE TABLE IF NOT EXISTS verses (
     verse INTEGER NOT NULL,
     text TEXT NOT NULL,
     UNIQUE(surah, verse)
+<<<<<<< HEAD
 );
+=======
+);
+>>>>>>> 9017508 (Add files via upload)
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f

@@ -31,6 +31,11 @@ SELECT DISTINCT poet FROM poems;
 
 -- name: GetDistinctSources :many
 SELECT DISTINCT tafsir FROM poems;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f
 
 -- name: CreateQuote :exec
 INSERT INTO quotes (
@@ -55,3 +60,7 @@ WHERE id = ?;
 
 -- name: DeleteQuote :exec
 DELETE FROM quotes WHERE id = ?;
+<<<<<<< HEAD
+=======
+>>>>>>> 9017508 (Add files via upload)
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f

@@ -29,6 +29,11 @@ func (q *Queries) CreateReport(ctx context.Context, arg CreateReportParams) erro
 	return err
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f
 const createQuote = `-- name: CreateQuote :exec
 INSERT INTO quotes (
     text, author, source
@@ -57,6 +62,10 @@ func (q *Queries) DeleteQuote(ctx context.Context, id int64) error {
 	return err
 }
 
+<<<<<<< HEAD
+=======
+>>>>>>> 9017508 (Add files via upload)
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f
 const getDistinctPoems = `-- name: GetDistinctPoems :many
 SELECT DISTINCT poetry FROM poems
 `
@@ -265,6 +274,11 @@ func (q *Queries) GetPoemsRowByVerseKey(ctx context.Context, verseKey string) ([
 	return items, nil
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f
 const getQuoteById = `-- name: GetQuoteById :one
 SELECT id, text, author, source, created_at, updated_at FROM quotes WHERE id = ? LIMIT 1
 `
@@ -317,6 +331,10 @@ func (q *Queries) ListQuotes(ctx context.Context) ([]Quote, error) {
 	return items, nil
 }
 
+<<<<<<< HEAD
+=======
+>>>>>>> 9017508 (Add files via upload)
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f
 const listReports = `-- name: ListReports :many
 SELECT id, poem_id, edit, checked, edit_by_id, created_at FROM reports WHERE checked=0
 `
@@ -340,6 +358,21 @@ func (q *Queries) ListReports(ctx context.Context) ([]Report, error) {
 		); err != nil {
 			return nil, err
 		}
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+=======
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f
 		if err := rows.Close(); err != nil {
 			return nil, err
 		}
@@ -376,3 +409,7 @@ func (q *Queries) UpdateQuote(ctx context.Context, arg UpdateQuoteParams) error 
 	)
 	return err
 }
+<<<<<<< HEAD
+=======
+>>>>>>> 9017508 (Add files via upload)
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f

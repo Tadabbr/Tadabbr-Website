@@ -10,6 +10,47 @@ import (
 )
 
 type Donation struct {
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+	ID        int64
+	Gateway   string
+	Currency  string
+	Role      string
+	Donor     sql.NullInt64
+	Amount    int64
+	CreatedAt time.Time
+}
+
+type Poem struct {
+	ID            int64
+	Poet          sql.NullString
+	Poetry        string
+	ContextBefore string
+	ContextAfter  string
+	Verse         string
+	Surah         string
+	Tafsir        string
+	VerseKey      string
+}
+
+type Report struct {
+	ID        int64
+	PoemID    int64
+	Edit      string
+	Checked   bool
+	EditByID  sql.NullInt64
+	CreatedAt time.Time
+}
+
+type User struct {
+	ID        int64
+	Username  string
+	Password  string
+	Role      string
+	CreatedAt time.Time
+=======
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f
 	ID        int64          `json:"id"`
 	Gateway   string         `json:"gateway"`
 	Currency  string         `json:"currency"`
@@ -55,4 +96,8 @@ type User struct {
 	Password  string    `json:"password"`
 	Role      string    `json:"role"`
 	CreatedAt time.Time `json:"created_at"`
+<<<<<<< HEAD
+=======
+>>>>>>> 9017508 (Add files via upload)
+>>>>>>> ee14d8c1eb2fe430ade6922b08d22951698efa5f
 }
