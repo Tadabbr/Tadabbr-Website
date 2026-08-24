@@ -1,6 +1,11 @@
 package config
 
 import (
+	"fmt"
+	"log/slog"
+	"os"
+
+	"github.com/go-playground/validator/v10"
 	"github.com/knadh/koanf/parsers/yaml"
 	"github.com/knadh/koanf/providers/file"
 	"github.com/knadh/koanf/v2"
@@ -35,17 +40,36 @@ type RedisConfig struct {
 	Database int    `koanf:"database"`
 }
 
-func LoadConfig() *Config {
+func LoadConfig(validate *validator.Validate) *Config {
+	// errors here will terminate the program
+	// because returning an incorrect configuration
+	// might very likely crash the backend.
+
 	k := koanf.New(".")
 	err := k.Load(file.Provider("config.yml"), yaml.Parser())
 	if err != nil {
-		panic("couldn't unmarshal config")
+		slog.Error("couldn't unmarshal config")
+		os.Exit(1)
 	}
 
 	cfg := &Config{}
 	err = k.Unmarshal("", cfg)
 	if err != nil {
-		panic("couldn't unmarshal config")
+		slog.Error("couldn't unmarshal config")
+		os.Exit(1)
+	}
+
+	err = validate.Struct(cfg)
+	if err != nil {
+		validateErrs, ok := err.(validator.ValidationErrors)
+		if ok {
+			for _, err := range validateErrs {
+				slog.Error(fmt.Sprintf("failed to verify struct: %v %v", err.StructField(), err.ActualTag()))
+				os.Exit(1)
+			}
+		} else {
+			os.Exit(1)
+		}
 	}
 	return cfg
 }
